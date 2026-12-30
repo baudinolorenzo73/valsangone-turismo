@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0e1a24">
+<link rel="icon" type="image/png" href="icone/icona-192.png">
+<link rel="apple-touch-icon" href="icone/icona-192.png">
+<script src="versione.js"></script>
+
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Val Sangone Turismo (proposta)</title>
+<meta name="description" content="Proposta di nuovo sito per la Val Sangone">
+<meta name="robots" content="noindex">
+<style>
+:root{--notte:#0e1a24;--bosco:#173f33;--foglia:#2f6b4f;--porcino:#c4651d;--oro:#f2b661;--carta:#f7f2e8;--bianco:#fff;--testo:#1d2529;--tenue:#5c6a70;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--carta);color:var(--testo);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:var(--porcino)}
+h1,h2,h3{font-family:var(--serif);line-height:1.12;font-weight:600}
+h2{font-size:clamp(2rem,5vw,3.4rem);margin-bottom:.35em}
+h3{font-size:1.3rem;margin-bottom:.25em}
+:focus-visible{outline:3px solid var(--oro);outline-offset:3px}
+.salta{position:absolute;left:-999px}.salta:focus{left:10px;top:10px;z-index:99;background:#fff;padding:10px}
+header{position:fixed;inset:0 0 auto;z-index:20;color:#fff;background:linear-gradient(#0009,#0000)}
+header.pieno{background:var(--notte);box-shadow:0 4px 24px #0005}
+.barra{max-width:1200px;margin:auto;display:flex;align-items:center;flex-wrap:wrap;gap:6px 18px;padding:12px 20px}
+.marchio{font:600 1.3rem var(--serif);color:#fff;text-decoration:none;margin-right:auto}
+.marchio span{color:var(--oro)}.marchio small{font:700 .6rem system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;background:var(--oro);color:var(--notte);border-radius:20px;padding:3px 8px;vertical-align:middle}
+nav{display:flex;flex-wrap:wrap;gap:2px;scrollbar-width:none}
+nav a{color:#fff;text-decoration:none;padding:8px 11px;border-radius:30px;font-size:.95rem}
+nav a:hover{background:#ffffff26}
+#lingua{font:700 .85rem system-ui;background:#ffffff1f;color:#fff;border:1px solid #fff8;border-radius:30px;padding:8px 14px;cursor:pointer}
+.eroe{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff;background:var(--notte);overflow:hidden}
+.diapo{position:absolute;inset:0;opacity:0;transition:opacity 1.6s}
+.diapo.on{opacity:1}
+.diapo img{width:100%;height:100%;object-fit:cover}
+.diapo.on img{animation:zoom 9s ease-out forwards}
+@keyframes zoom{from{transform:scale(1)}to{transform:scale(1.12)}}
+.eroe:after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#0e1a24f2 0,#0e1a2466 45%,#0000 70%)}
+.titoli{position:relative;z-index:2;width:100%;max-width:1200px;margin:auto;padding:140px 20px 56px}
+.sopra{letter-spacing:.3em;text-transform:uppercase;font-size:.8rem;color:var(--oro);font-weight:700}
+h1{font-size:clamp(2.8rem,9vw,6.6rem);max-width:11em;margin:.1em 0 .25em;text-shadow:0 4px 30px #0008}
+.titoli p.intro{max-width:36em;font-size:1.2rem;margin-bottom:26px}
+.tasto{display:inline-block;text-decoration:none;font-weight:700;border-radius:40px;padding:14px 26px;margin:0 10px 10px 0;background:var(--porcino);color:#fff;transition:transform .2s}
+.tasto:hover{transform:translateY(-3px)}
+.tasto.vetro{background:#ffffff22;border:1px solid #fff9;backdrop-filter:blur(6px)}
+.punti{display:flex;gap:8px;margin-top:18px}
+.punti button{width:34px;height:5px;border:0;border-radius:5px;background:#ffffff55;cursor:pointer}
+.punti button.on{background:var(--oro)}
+.didascalia{font-size:.82rem;opacity:.85;margin-top:8px}
+.numeri{background:var(--notte);color:#fff}
+.numeri ul{list-style:none;max-width:1200px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));padding:30px 20px;gap:22px;text-align:center}
+.numeri b{display:block;font:600 2.6rem var(--serif);color:var(--oro)}
+section{padding:84px 20px;scroll-margin-top:60px}
+.dentro{max-width:1200px;margin:auto}
+.lancio{max-width:46em;color:var(--tenue);font-size:1.12rem;margin-bottom:36px}
+.scura{background:var(--bosco);color:#fff}.scura .lancio{color:#cfe0d7}
+.mosaico{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.tessera{position:relative;grid-column:span 2;min-height:340px;border-radius:22px;overflow:hidden;color:#fff;background:var(--notte);display:flex;align-items:flex-end}
+.tessera.larga{grid-column:span 3;min-height:420px}
+.tessera img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.tessera:hover img{transform:scale(1.08)}
+.tessera div{position:relative;width:100%;padding:70px 22px 20px;background:linear-gradient(#0000,#000000d9 55%)}
+.tessera p{font-size:.95rem;opacity:.95}
+.filtri{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
+.filtri button{font:600 .95rem system-ui;padding:10px 18px;border-radius:30px;border:1px solid #fff7;background:none;color:#fff;cursor:pointer}
+.filtri button[aria-pressed=true]{background:var(--oro);border-color:var(--oro);color:var(--notte)}
+.griglia{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+.sentiero{background:#ffffff12;border:1px solid #ffffff2b;border-radius:18px;padding:22px}
+.dati{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.dati span{background:#0004;border-radius:20px;padding:3px 11px;font-size:.85rem}
+.striscia{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:36px;align-items:center}
+.striscia>img{border-radius:26px;width:100%;height:460px;object-fit:cover;box-shadow:0 30px 60px -20px #0006}
+.gusti{list-style:none;display:grid;gap:18px}
+.gusti li{border-left:4px solid var(--porcino);padding-left:16px}
+.pross{background:var(--bianco);border-radius:22px;padding:26px 30px;margin-bottom:30px;display:flex;flex-wrap:wrap;gap:10px 30px;align-items:center;box-shadow:0 20px 40px -24px #0005}
+.pross strong{font:600 clamp(1.5rem,3vw,2.1rem) var(--serif);color:var(--porcino)}
+.ev{background:var(--bianco);border-radius:18px;padding:22px;border-top:5px solid #d9cfba}
+.ev.ora{border-color:var(--porcino)}
+.quando{font-weight:800;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--porcino)}
+.luoghi{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:0 34px}
+.luoghi div{border-top:1px solid #d9cfba;padding:18px 0}
+.tempo{list-style:none;border-left:3px solid var(--oro);margin-left:8px}
+.tempo li{position:relative;padding:0 0 26px 26px}
+.tempo li:before{content:"";position:absolute;left:-10px;top:6px;width:17px;height:17px;border-radius:50%;background:var(--porcino);border:3px solid var(--carta)}
+.tempo b{font:600 1.5rem var(--serif);display:block}
+.contatti{background:var(--notte);color:#fff}
+.contatti a{color:var(--oro)}
+.contatti .griglia>div{background:#ffffff10;border-radius:18px;padding:24px}
+footer{background:#081016;color:#a9b7bd;font-size:.85rem;padding:30px 20px}
+footer a{color:#d8c39a}
+details summary{cursor:pointer;font-weight:700}
+.su{position:fixed;right:18px;bottom:18px;z-index:15;width:50px;height:50px;border-radius:50%;background:var(--porcino);color:#fff;font-size:1.4rem;display:none;align-items:center;justify-content:center;text-decoration:none}
+.appari{opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s}.appari.visto{opacity:1;transform:none}
+@media (max-width:900px){.tessera,.tessera.larga{grid-column:span 3;min-height:320px}}
+@media (max-width:640px){.tessera,.tessera.larga{grid-column:span 6}nav{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto}nav a{white-space:nowrap}section{padding:60px 18px}.striscia>img{height:300px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.diapo,.diapo.on img,.appari,.tasto,.tessera img{animation:none;transition:none}.appari{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<header id="testa"><div class="barra">
+<a class="marchio" href="#contenuto">Val Sangone <span>Turismo</span> <small>proposta</small></a>
+<nav id="menu" aria-label="Sezioni"></nav>
+<button type="button" id="lingua">EN</button>
+</div></header>
+<main id="contenuto"></main>
+<footer id="piede"></footer>
+<a class="su" id="su" href="#contenuto" aria-label="Torna su">↑</a>
+
+<script>
+'use strict';
+let en=false,diapo=0,filtro='tutti';
+try{en=localStorage.getItem('vs_lingua')==='en';}catch(e){}
+const T=(it,ing)=>en?ing:it;
+const foto=(nome,w)=>'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(nome)+'?width='+(w||960);
+/* foto da Wikimedia Commons: [file, autore, licenza] */
+const F={
+ orsiera:['Parco Orsiera-Rocciavrè - montagne del versante della Val Sangone.jpg','Elio Pallard','CC BY-SA 4.0'],
+ roussa:['Val Sangone dal colle la Roussa.jpg','Keduqu','CC BY-SA 4.0'],
+ balma:['Vallone della Balma in Val Sangone 02.jpg','Sbaluf','CC BY-SA 4.0'],
+ sacra:['Tramonto dal Colle Braida.jpg','Rolandph78','CC BY-SA 4.0'],
+ mascherone:['Giaveno Il mascherone.jpg','Pmk58','CC0'],
+ centro:['Paesaggio-Giaveno-02.jpg','Iron Bishop','CC BY-SA 3.0'],
+ collegiata:['San Lorenzo Martire, church in Giaveno, Italy.jpg','Iron Bishop','CC BY-SA 3.0'],
+ mura:['Giaveno, via Roma. Cinta muraria 2.jpg','Mastrocom','CC BY-SA 4.0'],
+ selvaggio:['SelvagFront2.JPG','K.Weise','CC BY-SA 4.0'],
+ valgioie:['Valgioie pan da monte brunello.jpg','F Ceragioli','CC BY-SA 3.0'],
+ funghi:['Edible fungi in basket 2012 G1.jpg','George Chernilevsky','Pubblico dominio'],
+ coazze:['Coazze - Montagne02.jpg','GJo','CC BY-SA 3.0'],
+ trana:['Santa Maria della Stella (Trana) - Cappella adiacente al santuario.jpg','Mastrocom','CC BY-SA 4.0']
+};
+const DIAPO=[['orsiera',['Le montagne della Val Sangone, Parco Orsiera-Rocciavrè','The Val Sangone mountains, Orsiera-Rocciavrè Park']],['roussa',['La valle vista dal Colle della Roussa','The valley from Colle della Roussa']],['selvaggio',['Il Santuario del Selvaggio','The Selvaggio Sanctuary']],['sacra',['Dal Colle Braida, la Sacra di San Michele al tramonto','Sacra di San Michele at sunset from Colle Braida']]];
+const VEDERE=[
+ ['larga','centro',['Giaveno','Giaveno'],['Il centro storico, le piazze, il mercato del mattino: il punto di partenza per tutta la valle.','Old town, squares and the morning market: the starting point for the whole valley.']],
+ ['larga','selvaggio',['Santuario del Selvaggio','Selvaggio Sanctuary'],['Nostra Signora di Lourdes, con le sue due torri tra i boschi.','Our Lady of Lourdes, its twin towers among the woods.']],
+ ['','mascherone',['Il Mascherone','The Mascherone'],['La fontana simbolo di Giaveno, voluta dal cardinale Maurizio di Savoia (1622).','Giaveno’s symbol fountain, commissioned by Cardinal Maurice of Savoy (1622).']],
+ ['','mura',['Torri e antiche mura','Towers and old walls'],['La cinta trecentesca e la Torre degli Orologi del 1748.','The 14th-century walls and the 1748 Clock Tower.']],
+ ['','collegiata',['Collegiata di San Lorenzo','Collegiate Church of St Lawrence'],['La grande chiesa seicentesca del centro.','The great 17th-century church in the centre.']],
+ ['','coazze',['Coazze','Coazze'],['L’alta valle, con l’Ecomuseo della Resistenza.','The upper valley, home of the Resistance Ecomuseum.']],
+ ['','valgioie',['Valgioie','Valgioie'],['Borgate affacciate sulla valle, verso il Colle Braida.','Hamlets overlooking the valley, towards Colle Braida.']],
+ ['','trana',['Trana','Trana'],['L’ingresso della valle e il santuario di Santa Maria della Stella.','The gateway to the valley and the sanctuary of Santa Maria della Stella.']]
+];
+/* nome, km, dislivello, tempo, tipo */
+const SENTIERI=[
+ [['Percorso delle Fontane','Fountain trail'],'1,3 km','–','45 min','facili'],
+ [['Piana di Villa','Piana di Villa'],'5 km',['pianeggiante','flat'],'1 h 30','facili'],
+ [['Da Giaveno alla Sacra di San Michele','Giaveno to Sacra di San Michele'],'8,5 km','432 m','2 h '+'(andata)','medi'],
+ [['Sentiero Augusto Monti (anello)','Augusto Monti loop'],'9,3 km','252 m','4 h','medi'],
+ [['Il sentiero delle acque','The water trail'],'8 km','606 m','3 h','medi'],
+ [['Il Sentiero delle Vite','Sentiero delle Vite'],'15 km','600 m','5 h','lunghi'],
+ [['Il sentiero delle rocce','The rock trail'],'13,7 km','480 m','6 h','lunghi'],
+ [['Maddalena – Colle della Roussa','Maddalena – Colle della Roussa'],'14 km','1260 m','4 h 55','lunghi'],
+ [['Il sentiero delle cime','The summit trail'],'18,3 km','1168 m','6 h 45','lunghi']
+];
+/* mese, quando, titolo, testo */
+const EVENTI=[
+ [5,['Maggio','May'],['Maggionatura','Maggionatura'],['Mostra mercato dei prodotti agroalimentari e naturali, a metà mese.','Food and natural produce fair, mid-month.']],
+ [7,['Luglio','July'],['Notte Bianca','White Night'],['Musica e spettacoli nel centro storico e al parco Marchini.','Music and shows in the old town and Marchini park.']],
+ [8,['10 agosto','10 August'],['San Lorenzo','St Lawrence'],['La festa del patrono, con bancarelle e fuochi d’artificio.','The patron saint’s feast, with stalls and fireworks.']],
+ [9,['Settembre','September'],['Città del Buon Pane','City of Good Bread'],['I panificatori di Giaveno sfornano in piazza: seconda domenica.','Giaveno’s bakers bake in the square: second Sunday.']],
+ [9,['Fine settembre','Late September'],['Funghiamo! a Coazze','Funghiamo! in Coazze'],['I funghi della valle in tavola.','The valley’s mushrooms at the table.']],
+ [10,['Ottobre','October'],['Fungo in Festa','Mushroom Festival'],['L’appuntamento più famoso, con la fiera del porcino.','The best-known event, with the porcini fair.']],
+ [12,['8 dicembre – 6 gennaio','8 December – 6 January'],['Natale e Festival delle Luci','Christmas & Festival of Lights'],['Proiezioni, mercatini della domenica e la Befana dal campanile.','Light projections, Sunday markets and the Befana from the bell tower.']]
+];
+const MUSEI=[
+ [['Ecomuseo della Resistenza','Resistance Ecomuseum'],['Coazze, viale Italia ’61 n. 1','Coazze, viale Italia ’61, 1']],
+ [['Museo Comunale Alessandri','Alessandri Civic Museum'],['Giaveno, via XX Settembre 29','Giaveno, via XX Settembre 29']],
+ [['Museo del Fungo','Mushroom Museum'],['Apre con la festa del fungo','Opens during the mushroom festival']],
+ [['Museo Geologico Sperimentale','Geological Museum'],['Su prenotazione (CAI Giaveno)','By appointment (CAI Giaveno)']],
+ [['Mulino della Bernardina (1745)','Bernardina Mill (1745)'],['Ancora in funzione: visite su prenotazione','Still working: visits by appointment']],
+ [['Mulin du Detu','Mulin du Detu'],['Antico mulino, visite su prenotazione','Ancient mill, visits by appointment']]
+];
+const STORIA=[['1103',['Umberto II di Savoia dona Giaveno all’Abbazia di San Michele.','Humbert II of Savoy grants Giaveno to St Michael’s Abbey.']],['1286',['Davanti all’Arco delle Streghe si riuniscono i nobili piemontesi.','Piedmontese nobles gather before the “Witches’ Arch”.']],['1381',['È completata la nuova cinta fortificata.','The new fortified walls are completed.']],['1454',['La comunità ottiene il suo statuto.','The community receives its own statute.']],['1883',['Il tram a vapore collega Giaveno a Torino.','A steam tramway links Giaveno to Turin.']],['1997',['Medaglia d’argento al valor militare per la Resistenza.','Silver Medal of Military Valour for the Resistance.']]];
+const MENU=[['valle',['La valle','The valley']],['sentieri',['Sentieri','Trails']],['sapori',['Sapori','Food']],['eventi',['Eventi','Events']],['cultura',['Cultura','Culture']],['arrivare',['Come arrivare','Getting here']],['ufficio',['Contatti','Contact']]];
+
+/* mercato delle pulci: quarta domenica del mese, non a dicembre */
+function prossimoMercato(oggi){
+  const d0=new Date(oggi.getFullYear(),oggi.getMonth(),oggi.getDate());
+  for(let i=0;i<4;i++){
+    const m=new Date(d0.getFullYear(),d0.getMonth()+i,1);if(m.getMonth()===11)continue;
+    const d=new Date(m.getFullYear(),m.getMonth(),1+((7-m.getDay())%7)+21);
+    if(d>=d0)return d;
+  }
+}
+const titolo=(t,l)=>'<h2>'+t+'</h2>'+(l?'<p class="lancio">'+l+'</p>':'');
+const x=a=>T(a[0],a[1]);
+
+function sentieri(){
+  return SENTIERI.filter(s=>filtro==='tutti'||s[4]===filtro).map(s=>'<article class="sentiero"><h3>'+x(s[0])+'</h3><div class="dati"><span>↔ '+s[1]+'</span><span>▲ '+(Array.isArray(s[2])?x(s[2]):s[2])+'</span><span>⏱ '+(en?s[3].replace('(andata)','(one way)'):s[3])+'</span></div></article>').join('');
+}
+function disegna(){
+  document.documentElement.lang=en?'en':'it';
+  document.getElementById('lingua').textContent=en?'IT':'EN';
+  document.getElementById('menu').innerHTML=MENU.map(m=>'<a href="#'+m[0]+'">'+x(m[1])+'</a>').join('');
+  const ora=new Date(),merc=prossimoMercato(ora),mese=ora.getMonth()+1;
+  const rif=mese===1?12:mese,ordinati=[...EVENTI].sort((a,b)=>(a[0]-rif+12)%12-(b[0]-rif+12)%12),vicino=ordinati[0];
+  document.getElementById('contenuto').innerHTML=
+  '<div class="eroe">'+DIAPO.map((d,i)=>'<div class="diapo'+(i===diapo?' on':'')+'"><img src="'+foto(F[d[0]][0],1920)+'" alt="'+x(d[1])+'"'+(i?' loading="lazy"':'')+'></div>').join('')+
+   '<div class="titoli"><p class="sopra">'+T('Piemonte · a due passi da Torino','Piedmont · just outside Turin')+'</p><h1>'+T('La valle che respira','The valley that breathes')+'</h1><p class="intro">'+T('Boschi, porcini, santuari e vette oltre i duemila metri. La Val Sangone è la montagna vicina di casa.','Woods, porcini, sanctuaries and peaks above two thousand metres. Val Sangone is the mountain next door.')+'</p><a class="tasto" href="#sentieri">'+T('Scegli un sentiero','Choose a trail')+'</a><a class="tasto vetro" href="#eventi">'+T('Cosa succede','What’s on')+'</a><div class="punti">'+DIAPO.map((d,i)=>'<button type="button" data-d="'+i+'" class="'+(i===diapo?'on':'')+'" aria-label="'+T('Foto ','Photo ')+(i+1)+'"></button>').join('')+'</div><p class="didascalia" id="dida">'+x(DIAPO[diapo][1])+'</p></div></div>'+
+  '<div class="numeri"><ul><li><b>2119 m</b>'+T('il punto più alto del territorio di Giaveno','highest point in the Giaveno area')+'</li><li><b>'+T('1000 anni','1000 years')+'</b>'+T('di storia documentata','of recorded history')+'</li><li><b>80+</b>'+T('espositori al mercato delle pulci','stalls at the flea market')+'</li><li><b>40+</b>'+T('eventi l’anno a Giaveno','events a year in Giaveno')+'</li></ul></div>'+
+  '<section id="valle"><div class="dentro">'+titolo(T('Una valle da guardare','A valley to look at'),T('Una corona di monti e colline lungo il torrente Sangone, con boschi di faggi e castagni, caprioli e, più in alto, camosci.','A crown of mountains and hills along the Sangone stream, with beech and chestnut woods, roe deer and, higher up, chamois.'))+'<div class="mosaico">'+VEDERE.map(v=>'<article class="tessera appari '+v[0]+'"><img src="'+foto(F[v[1]][0],v[0]?1280:800)+'" alt="'+x(v[2])+'" loading="lazy"><div><h3>'+x(v[2])+'</h3><p>'+x(v[3])+'</p></div></article>').join('')+'</div></div></section>'+
+  '<section id="sentieri" class="scura" style="background:linear-gradient(#173f33e6,#173f33f2),url(&quot;'+foto(F.balma[0],1600).replace(/'/g,'%27')+'&quot;) center/cover"><div class="dentro">'+titolo(T('Mettiti in cammino','Set off on foot'),T('Dalle fontane del centro alle creste. Prima di partire controlla meteo e condizioni, e porta una carta dei sentieri.','From town fountains to the ridges. Check weather and conditions before leaving, and carry a trail map.'))+'<div class="filtri">'+[['tutti',['Tutti','All']],['facili',['Passeggiate','Easy walks']],['medi',['Mezza giornata','Half day']],['lunghi',['Giornata intera','Full day']]].map(f=>'<button type="button" data-f="'+f[0]+'" aria-pressed="'+(filtro===f[0])+'">'+x(f[1])+'</button>').join('')+'</div><div class="griglia" id="listasentieri">'+sentieri()+'</div><p style="margin-top:24px">'+T('Descrizioni complete su ','Full descriptions on ')+'<a style="color:var(--oro)" href="https://www.visitgiaveno.it/trekking/" rel="noopener">VisitGiaveno</a>. '+T('In bici: itinerario Bike 1000, oltre 40 km per esperti.','By bike: the Bike 1000 route, over 40 km for experts.')+'</p></div></section>'+
+  '<section id="sapori"><div class="dentro striscia"><img class="appari" src="'+foto(F.funghi[0],1280)+'" alt="'+T('Cesto di funghi porcini','Basket of porcini mushrooms')+'" loading="lazy"><div>'+titolo(T('Il gusto di Giaveno','A taste of Giaveno'))+'<ul class="gusti"><li><h3>'+T('Sua maestà il porcino','His majesty the porcino')+'</h3>'+T('Il mercato dei funghi freschi vive da metà settembre a metà novembre, secondo l’annata.','The fresh mushroom market runs from mid-September to mid-November, depending on the season.')+'</li><li><h3>'+T('Pane e forni','Bread and bakeries')+'</h3>'+T('Micche, biove e grissini dei panificatori con marchio De.C.O.','Traditional loaves and breadsticks from bakers with the municipal De.C.O. label.')+'</li><li><h3>'+T('Mercato ogni mattina','A market every morning')+'</h3>'+T('Da domenica a venerdì in viale Regina Elena; il sabato, mercato settimanale, in piazza Mautino.','Sunday to Friday in viale Regina Elena; on Saturday, weekly market day, in piazza Mautino.')+'</li><li><h3>'+T('Merenda sinoira','Merenda sinoira')+'</h3>'+T('Salumi, formaggi e sapori della valle: il rito piemontese di metà pomeriggio.','Cured meats, cheese and valley flavours: the Piedmontese late-afternoon ritual.')+'</li></ul></div></div></section>'+
+  '<section id="eventi"><div class="dentro">'+titolo(T('Tutto l’anno c’è festa','Something all year round'))+'<div class="pross">'+(merc?'<div><div class="quando">'+T('Prossimo mercato delle pulci','Next flea market')+'</div><strong>'+merc.toLocaleDateString(en?'en-GB':'it-IT',{weekday:'long',day:'numeric',month:'long'})+'</strong></div>':'')+'<p>'+T('Quarta domenica del mese, tranne dicembre, con il mercato delle erbe e dell’artigianato.','Fourth Sunday of the month, except December, with the herbs and crafts market.')+'</p></div><div class="griglia">'+ordinati.map(e=>'<article class="ev appari'+(e===vicino?' ora':'')+'"><div class="quando">'+x(e[1])+'</div><h3>'+x(e[2])+'</h3><p>'+x(e[3])+'</p></article>').join('')+'</div><p style="margin-top:22px">'+T('Le date cambiano: programma su ','Dates vary: see the programme on ')+'<a href="https://www.visitgiaveno.it/eventi-programmazione/" rel="noopener">VisitGiaveno</a>.</p></div></section>'+
+  '<section id="cultura" style="background:#fff"><div class="dentro striscia"><div>'+titolo(T('Mille anni di storie','A thousand years of stories'))+'<ol class="tempo">'+STORIA.map(s=>'<li class="appari"><b>'+s[0]+'</b>'+x(s[1])+'</li>').join('')+'</ol></div><div>'+titolo(T('Musei e mulini','Museums and mills'))+'<div class="luoghi">'+MUSEI.map(m=>'<div><h3>'+x(m[0])+'</h3>'+x(m[1])+'</div>').join('')+'</div><p>'+T('Orari e aperture: chiedi all’ufficio turistico.','For opening times, ask the tourist office.')+'</p></div></div></section>'+
+  '<section id="arrivare"><div class="dentro">'+titolo(T('Più vicina di quanto pensi','Closer than you think'))+'<div class="luoghi"><div><h3>'+T('In bus da Torino','By bus from Turin')+'</h3>'+T('Linee 1511 (GTT) e 252 (Cavourese), con capolinea in corso Stati Uniti.','Lines 1511 (GTT) and 252 (Cavourese), from corso Stati Uniti.')+'<br><a href="https://www.gtt.to.it/cms/risorse/intercomunale/oraripdf/1511.pdf" rel="noopener">'+T('Orario 1511','1511 timetable')+'</a> · <a href="https://cavourese.it/files/orari/giaveno-val-sangone/252/Linea%20252%20-%20Orario%20in%20vigore%20dal%2009-12-2026.pdf" rel="noopener">'+T('Orario 252','252 timetable')+'</a></div><div><h3>'+T('In treno','By train')+'</h3>'+T('Linea SFM3 da Torino Porta Nuova fino ad Avigliana, poi il bus 253 (Cavourese) per Giaveno.','SFM3 line from Torino Porta Nuova to Avigliana, then bus 253 (Cavourese) to Giaveno.')+'</div><div><h3>'+T('In auto','By car')+'</h3>'+T('Provinciali 187 (da Trana), 190 (da Avigliana) e 193 (da Cumiana). Parcheggi gratuiti in centro.','Provincial roads 187 (from Trana), 190 (from Avigliana) and 193 (from Cumiana). Free parking in town.')+'</div><div><h3>'+T('In aereo','By air')+'</h3>'+T('L’aeroporto di Torino Caselle è a circa 45 km.','Turin Caselle airport is about 45 km away.')+'</div></div></div></section>'+
+  '<section id="ufficio" class="contatti"><div class="dentro">'+titolo(T('Passa a trovarci','Come and see us'))+'<div class="griglia"><div><h3>'+T('Ufficio Turistico di Giaveno','Giaveno Tourist Office')+'</h3>Piazza San Lorenzo 34<br>10094 Giaveno (TO)<br><a href="https://www.openstreetmap.org/search?query=Piazza%20San%20Lorenzo%2034%20Giaveno" rel="noopener">'+T('Apri la mappa','Open the map')+'</a></div><div><h3>'+T('Scrivi o telefona','Write or call')+'</h3><a href="tel:+390119374053">011 9374053</a><br><a href="tel:+393341057494">334 1057494</a><br><a href="mailto:infoturismo@giaveno.it">infoturismo@giaveno.it</a><br><a href="https://www.facebook.com/valsangoneturismo.it" rel="noopener">Facebook</a></div><div><h3>Val Sangone Turismo</h3>'+T('Associazione di promozione sociale nata nel 2005. Gestisce l’Ufficio Turistico di Giaveno dal luglio 2017.','A social promotion association founded in 2005, running the Giaveno Tourist Office since July 2017.')+'</div><div><h3>'+T('Dormire e mangiare','Stay and eat')+'</h3><a href="https://www.visitgiaveno.it/dormire/" rel="noopener">'+T('Alberghi e B&B','Hotels and B&Bs')+'</a><br><a href="https://www.visitgiaveno.it/mangiare/" rel="noopener">'+T('Ristoranti e bar','Restaurants and bars')+'</a></div></div></div></section>';
+  document.getElementById('piede').innerHTML='<div class="dentro"><p><strong>'+T('Proposta di nuovo sito, non ancora approvata: non è il sito ufficiale.','Proposed new website, not yet approved: this is not the official site.')+'</strong> '+T('Fonti dei contenuti: ','Content sources: ')+'<a href="https://www.visitgiaveno.it/" rel="noopener">VisitGiaveno</a>, <a href="https://www.valsangoneturismo.it/" rel="noopener">Val Sangone Turismo</a>.</p><details style="margin:10px 0"><summary>'+T('Crediti fotografici','Photo credits')+'</summary>'+Object.values(F).map(f=>'<a href="https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(f[0])+'" rel="noopener">'+f[0].replace(/\.jpg$/i,'')+'</a> – '+f[1]+', '+f[2]).join('<br>')+'<br>'+T('Da Wikimedia Commons, ritagliate per l’impaginazione. Licenze: ','From Wikimedia Commons, cropped to fit. Licences: ')+'<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</details><p>'+T('Il sito non usa cookie; le foto arrivano da Wikimedia Commons.','This site uses no cookies; photos are served by Wikimedia Commons.')+' · <img src="logo-96.webp" alt="Oltre il Sentiero con Lollo" width="40" height="40" style="display:inline-block;vertical-align:middle;margin:0 6px">by Lollo ®2026</p></div>';
+  osserva();
+}
+let occhio;
+function osserva(){
+  if(occhio)occhio.disconnect();
+  const el=document.querySelectorAll('.appari');
+  if(!('IntersectionObserver' in window)){el.forEach(e=>e.classList.add('visto'));return;}
+  occhio=new IntersectionObserver(v=>v.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visto');occhio.unobserve(e.target);}}),{threshold:.08});
+  el.forEach(e=>occhio.observe(e));
+}
+function mostra(i){
+  diapo=i;
+  document.querySelectorAll('.diapo').forEach((d,k)=>d.classList.toggle('on',k===i));
+  document.querySelectorAll('.punti button').forEach((d,k)=>d.classList.toggle('on',k===i));
+  document.getElementById('dida').textContent=x(DIAPO[i][1]);
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.id==='lingua'){en=!en;try{localStorage.setItem('vs_lingua',en?'en':'it');}catch(err){}const y=scrollY;disegna();document.querySelectorAll('.appari').forEach(a=>a.classList.add('visto'));scrollTo({top:y,behavior:'instant'});}
+  else if(b.dataset.d!==undefined){mostra(Number(b.dataset.d));}
+  else if(b.dataset.f){filtro=b.dataset.f;document.querySelectorAll('[data-f]').forEach(c=>c.setAttribute('aria-pressed',c.dataset.f===filtro));document.getElementById('listasentieri').innerHTML=sentieri();}
+});
+addEventListener('scroll',()=>{document.getElementById('testa').classList.toggle('pieno',scrollY>40);document.getElementById('su').style.display=scrollY>700?'flex':'none';},{passive:true});
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{if(!document.hidden)mostra((diapo+1)%DIAPO.length);},7000);
+disegna();
+</script>
+<script src="pwa.js"></script>
+</body>
+</html>
