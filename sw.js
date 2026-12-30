@@ -12,6 +12,7 @@ const FILE = [
   "icone/icona-maskable-512.png",
   "index.html",
   "logo-96.webp",
+  "logo-valsangone.png",
   "manifest.webmanifest",
   "pwa.js",
   "versione.js"
