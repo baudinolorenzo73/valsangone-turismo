@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sentiero Augusto Monti (proposta)</title><meta name="robots" content="noindex"><link rel="icon" href="../logo-valsangone.png">
+<style>*{box-sizing:border-box;margin:0;padding:0}body{background:#f7f2e8;color:#22302a;font:17px/1.65 system-ui,sans-serif}img{display:block;max-width:100%}
+h1,h2{font-family:Georgia,serif;line-height:1.2}a{color:#173f33}:focus-visible{outline:3px solid #c4651d;outline-offset:3px}
+.barra{background:#0e1a24;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding:9px 16px;font-weight:600;font-size:.9rem}.barra a{color:#fff;text-decoration:none}.barra a:first-child{margin-right:auto;display:flex;gap:8px;align-items:center}.barra img{height:34px;background:#fff;border-radius:8px;padding:2px}
+header{background:#173f33;color:#fff;text-align:center;padding:46px 18px}header h1{font-size:clamp(1.9rem,6vw,3.2rem)}
+main{max-width:800px;margin:auto;padding:22px 16px}.dati{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.dati span{background:#dceaf6;border-radius:20px;padding:5px 14px;font-weight:600;font-size:.92rem}
+p{margin-bottom:14px}h2{color:#173f33;margin:26px 0 10px}.nota{background:#ffeb96;border-radius:12px;padding:11px 15px;font-size:.95rem}
+.mappa{display:block;width:100%;border:0;background:none;padding:0;margin-bottom:12px;cursor:zoom-in}.mappa img{width:100%;border-radius:10px}
+.tasti{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}.b{font:700 1rem system-ui,sans-serif;background:#173f33;color:#fff;text-decoration:none;border:2px solid #173f33;border-radius:30px;padding:11px 20px;cursor:pointer}.b.chiaro{background:none;color:#173f33}
+dialog{margin:auto;border:0;padding:0;max-width:96vw;max-height:94vh}dialog::backdrop{background:#000d}dialog .d{overflow:auto;max-height:94vh;max-width:96vw}dialog img{width:min(1100px,190vw);max-width:none}
+dialog button{position:fixed;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;font-size:1.3rem;cursor:pointer}
+footer{background:#0e1a24;color:#cdd5da;text-align:center;font-size:.85rem;padding:26px 18px}
+@media print{.barra,.tasti,footer{display:none}header{background:none;color:#000;padding:0 0 10px}}</style></head><body>
+<nav class="barra"><a href="../index.html#sentieri"><img src="../logo-valsangone.png" alt="">← Tutti i sentieri</a><a href="../escursioni.html">Escursioni 2027</a><a href="../bus.html">Trasporti</a></nav>
+<header><h1>Sentiero Augusto Monti</h1></header>
+<main><p class="dati"><span>↔ circa 9 km</span><span>▲ 490 m</span><span>⏱ 4 h</span><span>asfalto, sterrato, sentiero</span></p>
+<p><strong>Partenza:</strong> Mollar dei Franchi</p>
+<p class="nota">VisitGiaveno indica 9,3 km e 252 m di dislivello; il giornalino 2021 circa 9 km e 490 m.</p>
+<h2>Il percorso</h2><p>Percorso naturalistico e culturale nella valle dell’Armirolo, selvaggia, dominata dal torrente Romarolo e da folti boschi. Fermatevi a leggere le bacheche: raccontano il senso dell’itinerario, ispirato ad Augusto Monti (1881–1966), scrittore che amava villeggiare in questa valle.</p><p>Nel tratto lungo il torrente si rischia di bagnarsi i piedi, ma con un po’ di attenzione si evita. C’è anche una variante più breve, di circa 4 km, segnalata dalle bacheche.</p>
+<h2>Mappa</h2><button type="button" class="mappa" aria-label="Ingrandisci la mappa"><img src="../escursioni/m_monti.jpg" alt="Mappa: Sentiero Augusto Monti"></button>
+<p class="tasti"><button type="button" class="b" onclick="print()">🖨 Stampa</button><a class="b chiaro" href="https://www.visitgiaveno.it/sentiero-augusto-monti/" rel="noopener">Scheda su VisitGiaveno</a></p>
+<p class="nota">Prima di partire controllate meteo e condizioni del sentiero. Emergenze: <a href="tel:112">112</a>.</p></main>
+<dialog><button type="button" aria-label="Chiudi">✕</button><div class="d"><img alt="Mappa ingrandita"></div></dialog>
+<footer>Informazioni rielaborate da VisitGiaveno e dal giornalino «Escursioni» 2021 (Ufficio Turistico, CAI Giaveno, Associazione Val Sangone Turismo).<br>Proposta di sito, non ancora approvata. · by Lollo ®2026</footer>
+<script>
+const d=document.querySelector('dialog');
+document.querySelectorAll('.mappa').forEach(m=>m.onclick=()=>{d.querySelector('img').src=m.querySelector('img').src;d.showModal();});
+d.querySelector('button').onclick=()=>d.close();
+</script></body></html>
