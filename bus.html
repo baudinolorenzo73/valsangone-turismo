@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orari bus a Giaveno (proposta)</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="logo-valsangone.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#f7f2e8;color:#22302a;font:17px/1.55 system-ui,sans-serif}
+img{display:block;width:100%}
+h1,h3{font-family:Georgia,serif;line-height:1.2}
+a{color:#173f33}
+:focus-visible{outline:3px solid #c4651d;outline-offset:3px}
+.barra{background:#0e1a24;display:flex;gap:10px;align-items:center;padding:9px 16px}
+.barra a{color:#fff;text-decoration:none;font-weight:600;font-size:.9rem;display:flex;gap:8px;align-items:center}
+.barra img{height:34px;width:auto;background:#fff;border-radius:8px;padding:2px}
+header{background:#173f33;color:#fff;text-align:center;padding:52px 20px}header h1{font-size:clamp(2.2rem,7vw,3.8rem)}
+main{max-width:900px;margin:auto;padding:26px 16px}
+.avviso{background:#ffeb96;border-radius:12px;padding:11px 15px;margin-bottom:10px;font-size:.95rem}
+.filtri{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.filtri button{font:600 .95rem system-ui,sans-serif;border:2px solid #173f33;background:none;color:#173f33;border-radius:30px;padding:9px 20px;cursor:pointer}
+.filtri button[aria-pressed=true]{background:#173f33;color:#fff}
+article{background:#fff;border-radius:16px;padding:18px;margin-bottom:18px;box-shadow:0 8px 22px -14px #0007}
+article[hidden]{display:none}
+.num{display:inline-block;background:#c4651d;color:#fff;font-weight:800;border-radius:10px;padding:2px 14px;font-size:1.25rem;margin-bottom:8px}
+.val{font-size:.9rem;opacity:.75}
+.doc{border-top:1px solid #e4ded0;margin-top:14px;padding-top:12px}
+.tasti{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}
+.b{background:#173f33;color:#fff;text-decoration:none;font-weight:700;border-radius:30px;padding:11px 18px;border:2px solid #173f33}
+.b.chiaro{background:none;color:#173f33}
+summary{cursor:pointer;color:#c4651d;font-weight:700;padding:8px 0}
+.foglio{display:block;width:100%;border:1px solid #ccc;background:#fff;padding:0;margin-top:10px;cursor:zoom-in}
+.ufficiale{margin-top:12px;font-size:.9rem}
+dialog{margin:auto;border:0;padding:0;max-width:96vw;max-height:94vh}
+dialog::backdrop{background:#000d}
+dialog .d{overflow:auto;max-height:94vh;max-width:96vw}
+dialog img{width:1800px;max-width:none}
+dialog button{position:fixed;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;font-size:1.3rem;cursor:pointer;background:#0e1a24;color:#fff}
+footer{background:#0e1a24;color:#cdd5da;text-align:center;font-size:.85rem;padding:28px 18px}
+</style>
+</head>
+<body>
+<nav class="barra"><a href="index.html"><img src="logo-valsangone.png" alt="">← Val Sangone Turismo · proposta</a></nav>
+<header><h1>Orari bus a Giaveno</h1><p>Le linee GTT e Cavourese, con i PDF ufficiali da scaricare.</p></header>
+<main>
+<p class="avviso" data-al="2026-12-31">⚠ Linea 1511: il 31 dicembre sono sospese le corse serali (da Torino 20:15 e 22:00, da Orbassano 23:45, da Giaveno 20:10 e 22:10).</p><p class="avviso" data-al="2027-01-01">⚠ Cavourese: il 1° gennaio il servizio festivo delle linee 252 e 220 è soppresso.</p><p class="avviso" data-al="2027-06-10">⚠ Linea 253: nei PDF non ci sono corse la domenica e nei festivi, e da/per Coazze solo due corse scolastiche. Chiedete conferma al vettore.</p>
+<div class="filtri" role="group" aria-label="Scegli il vettore"><button type="button" data-v="" aria-pressed="true">Tutte le linee</button><button type="button" data-v="GTT" aria-pressed="false">GTT</button><button type="button" data-v="Cavourese" aria-pressed="false">Cavourese</button></div>
+<article data-v="GTT"><p class="num">1511</p><h3>Giaveno – Trana – Orbassano – Torino</h3><p class="val">GTT · orario ufficiale GTT</p><div class="doc"><h4>Orario</h4><p class="tasti"><a class="b" href="bus/GTT-1511.pdf" download>⬇ Scarica PDF ufficiale</a><a class="b chiaro" href="bus/GTT-1511-stampa-grande.pdf" download>Caratteri grandi</a></p><details><summary>Guarda gli orari qui</summary><button type="button" class="foglio" aria-label="Ingrandisci pagina 1"><img src="bus/GTT-1511-1.jpg" alt="Orario linea 1511, Orario, pagina 1" loading="lazy"></button><button type="button" class="foglio" aria-label="Ingrandisci pagina 2"><img src="bus/GTT-1511-2.jpg" alt="Orario linea 1511, Orario, pagina 2" loading="lazy"></button><button type="button" class="foglio" aria-label="Ingrandisci pagina 3"><img src="bus/GTT-1511-3.jpg" alt="Orario linea 1511, Orario, pagina 3" loading="lazy"></button></details></div><p class="ufficiale"><a href="https://www.gtt.to.it/cms/percorari/urbano?view=percorsi&amp;bacino=E&amp;linea=1511&amp;Regol=OR" rel="noopener">Controlla sul sito GTT</a></p></article><article data-v="GTT"><p class="num">1086</p><h3>Giaveno – Trana – Rivoli</h3><p class="val">GTT · orario ufficiale GTT</p><div class="doc"><h4>Orario</h4><p class="tasti"><a class="b" href="bus/GTT-1086.pdf" download>⬇ Scarica PDF ufficiale</a><a class="b chiaro" href="bus/GTT-1086-stampa-grande.pdf" download>Caratteri grandi</a></p><details><summary>Guarda gli orari qui</summary><button type="button" class="foglio" aria-label="Ingrandisci pagina 1"><img src="bus/GTT-1086-1.jpg" alt="Orario linea 1086, Orario, pagina 1" loading="lazy"></button></details></div><p class="ufficiale"><a href="https://www.gtt.to.it/cms/percorari/urbano?view=percorsi&amp;bacino=E&amp;linea=1086&amp;Regol=OR" rel="noopener">Controlla sul sito GTT</a></p></article><article data-v="Cavourese"><p class="num">252</p><h3>Coazze – Giaveno – Orbassano – Torino</h3><p class="val">Cavourese · in vigore dal 09/12/2026</p><div class="doc"><h4>Orario</h4><p class="tasti"><a class="b" href="bus/Cavourese-252.pdf" download>⬇ Scarica PDF ufficiale</a><a class="b chiaro" href="bus/Cavourese-252-stampa-grande.pdf" download>Caratteri grandi</a></p><details><summary>Guarda gli orari qui</summary><button type="button" class="foglio" aria-label="Ingrandisci pagina 1"><img src="bus/Cavourese-252-1.jpg" alt="Orario linea 252, Orario, pagina 1" loading="lazy"></button></details></div><p class="ufficiale"><a href="https://cavourese.it/en/local-public-transport/tpl-timetables-and-lines" rel="noopener">Controlla sul sito Cavourese</a></p></article><article data-v="Cavourese"><p class="num">253</p><h3>Giaveno – Avigliana · Rivoli / Ferriera</h3><p class="val">Cavourese · in vigore dal 09/12/2026 (tratta Avigliana: PDF dal 26/10/2026)</p><div class="doc"><h4>Rivoli / Ferriera</h4><p class="tasti"><a class="b" href="bus/Cavourese-253-Rivoli-Ferriera.pdf" download>⬇ Scarica PDF ufficiale</a><a class="b chiaro" href="bus/Cavourese-253-Rivoli-Ferriera-stampa-grande.pdf" download>Caratteri grandi</a></p><details><summary>Guarda gli orari qui</summary><button type="button" class="foglio" aria-label="Ingrandisci pagina 1"><img src="bus/Cavourese-253-Rivoli-Ferriera-1.jpg" alt="Orario linea 253, Rivoli / Ferriera, pagina 1" loading="lazy"></button></details></div><div class="doc"><h4>Giaveno – Avigliana</h4><p class="tasti"><a class="b" href="bus/Cavourese-253-Giaveno-Avigliana.pdf" download>⬇ Scarica PDF ufficiale</a><a class="b chiaro" href="bus/Cavourese-253-Giaveno-Avigliana-stampa-grande.pdf" download>Caratteri grandi</a></p><details><summary>Guarda gli orari qui</summary><button type="button" class="foglio" aria-label="Ingrandisci pagina 1"><img src="bus/Cavourese-253-Giaveno-Avigliana-1.jpg" alt="Orario linea 253, Giaveno – Avigliana, pagina 1" loading="lazy"></button></details></div><p class="ufficiale"><a href="https://cavourese.it/en/local-public-transport/tpl-timetables-and-lines" rel="noopener">Controlla sul sito Cavourese</a></p></article><article data-v="Cavourese"><p class="num">254</p><h3>Giaveno – Colle Braida</h3><p class="val">Cavourese · in vigore dal 26/10/2026</p><div class="doc"><h4>Orario</h4><p class="tasti"><a class="b" href="bus/Cavourese-254.pdf" download>⬇ Scarica PDF ufficiale</a></p><details><summary>Guarda gli orari qui</summary><button type="button" class="foglio" aria-label="Ingrandisci pagina 1"><img src="bus/Cavourese-254-1.jpg" alt="Orario linea 254, Orario, pagina 1" loading="lazy"></button></details></div><p class="ufficiale"><a href="https://cavourese.it/en/local-public-transport/tpl-timetables-and-lines" rel="noopener">Controlla sul sito Cavourese</a></p></article><article data-v="Cavourese"><p class="num">386</p><h3>Ponte Pietra – Coazze – Giaveno</h3><p class="val">Cavourese · in vigore dal 23/11/2026</p><div class="doc"><h4>Orario</h4><p class="tasti"><a class="b" href="bus/Cavourese-386.pdf" download>⬇ Scarica PDF ufficiale</a><a class="b chiaro" href="bus/Cavourese-386-stampa-grande.pdf" download>Caratteri grandi</a></p><details><summary>Guarda gli orari qui</summary><button type="button" class="foglio" aria-label="Ingrandisci pagina 1"><img src="bus/Cavourese-386-1.jpg" alt="Orario linea 386, Orario, pagina 1" loading="lazy"></button></details></div><p class="ufficiale"><a href="https://cavourese.it/en/local-public-transport/tpl-timetables-and-lines" rel="noopener">Controlla sul sito Cavourese</a></p></article><article data-v="Cavourese"><p class="num">801 / 803</p><h3>Urbano Giaveno: Maddalena – Chiarmetta</h3><p class="val">Cavourese · in vigore dal 26/10/2026</p><div class="doc"><h4>Orario</h4><p class="tasti"><a class="b" href="bus/Cavourese-801-803.pdf" download>⬇ Scarica PDF ufficiale</a></p><details><summary>Guarda gli orari qui</summary><button type="button" class="foglio" aria-label="Ingrandisci pagina 1"><img src="bus/Cavourese-801-803-1.jpg" alt="Orario linea 801 / 803, Orario, pagina 1" loading="lazy"></button></details></div><p class="ufficiale"><a href="https://cavourese.it/en/local-public-transport/tpl-timetables-and-lines" rel="noopener">Controlla sul sito Cavourese</a></p></article><article data-v="Cavourese"><p class="num">802</p><h3>Urbano Giaveno: Provonda</h3><p class="val">Cavourese · orario al pubblico</p><div class="doc"><h4>Orario</h4><p class="tasti"><a class="b" href="bus/Cavourese-802.pdf" download>⬇ Scarica PDF ufficiale</a></p><details><summary>Guarda gli orari qui</summary><button type="button" class="foglio" aria-label="Ingrandisci pagina 1"><img src="bus/Cavourese-802-1.jpg" alt="Orario linea 802, Orario, pagina 1" loading="lazy"></button></details></div><p class="ufficiale"><a href="https://cavourese.it/en/local-public-transport/tpl-timetables-and-lines" rel="noopener">Controlla sul sito Cavourese</a></p></article>
+<p class="val">PDF controllati il 30 dicembre 2026. Gli orari possono cambiare: in caso di dubbio fa fede il sito del vettore. Cavourese: uffici di Giaveno, via Coazze 23, tel. <a href="tel:+390113970000">011 397 0000</a>.</p>
+</main>
+<dialog><button type="button" aria-label="Chiudi">✕</button><div class="d"><img alt="Orario ingrandito"></div></dialog>
+<footer>Orari di GTT e Cavourese S.p.A. · Proposta di sito, non ancora approvata. · by Lollo ®2026</footer>
+<script>
+'use strict';
+const t=new Date(),oggi=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
+document.querySelectorAll('[data-al]').forEach(a=>{if(a.dataset.al<oggi)a.remove();});
+document.querySelectorAll('.filtri button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.filtri button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  document.querySelectorAll('article').forEach(a=>a.hidden=!!b.dataset.v&&a.dataset.v!==b.dataset.v);
+});
+const d=document.querySelector('dialog');
+document.querySelectorAll('.foglio').forEach(f=>f.onclick=()=>{d.querySelector('img').src=f.querySelector('img').src;d.showModal();});
+d.querySelector('button').onclick=()=>d.close();
+</script>
+</body>
+</html>
