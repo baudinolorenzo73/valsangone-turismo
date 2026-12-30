@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chiesa dei Batù, Giaveno (proposta)</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="logo-valsangone.png">
+<style>
+:root{--notte:#140f0c;--bordo:#7d1f1a;--oro:#d9ab52;--carta:#f6f0e3;--testo:#2a211b;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--carta);color:var(--testo);font:18px/1.7 var(--serif);overflow-x:hidden}
+img{display:block;max-width:100%}
+h1,h2,h3{font-weight:600;line-height:1.15}
+h2{font-size:clamp(1.8rem,4.5vw,2.8rem);color:var(--bordo);margin-bottom:.5em}
+p{margin-bottom:1em}
+a{color:var(--bordo)}
+:focus-visible{outline:3px solid var(--oro);outline-offset:3px}
+.barra{position:sticky;top:0;z-index:50;background:var(--notte);display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;padding:9px 16px;font:600 .9rem system-ui,sans-serif}
+.barra a{color:#fff;text-decoration:none}.barra a:first-child{margin-right:auto;display:flex;align-items:center;gap:8px}
+.barra img{height:34px;background:#fff;border-radius:8px;padding:2px}
+.eroe{background:radial-gradient(circle at 70% 40%,#4a2c1d,var(--notte) 75%);color:#fff;padding:56px 20px}
+.eroe>div{max-width:1100px;margin:auto;display:flex;flex-wrap:wrap;gap:40px;align-items:center}
+.eroe .t{flex:1 1 320px;max-width:600px}.eroe>div{justify-content:center}
+.eroe h1{font-size:clamp(2.8rem,8vw,5.4rem);margin:.15em 0}
+.sopra{letter-spacing:.25em;text-transform:uppercase;font:700 .78rem system-ui,sans-serif;color:var(--oro)}
+.eroe img{flex:0 1 380px;border-radius:200px 200px 14px 14px;border:6px solid var(--oro);box-shadow:0 30px 60px #000a}
+.tasto{display:inline-block;margin-top:12px;background:var(--oro);color:var(--notte);text-decoration:none;font:700 1rem system-ui,sans-serif;border-radius:40px;padding:13px 26px}
+.avviso{background:var(--bordo);color:#fff;text-align:center;padding:12px 18px;font:600 .95rem system-ui,sans-serif}
+section{padding:64px 20px}
+.due{max-width:1100px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.due:has(figure.via){grid-template-columns:1fr;max-width:720px}
+figure{text-align:center}
+figure img{margin:auto;max-height:620px;border-radius:8px;box-shadow:0 24px 50px -18px #0007}
+figcaption{font-size:.85rem;font-style:italic;opacity:.75;margin-top:8px}
+section:nth-of-type(even){background:#efe6d3}
+section:nth-of-type(even) figure{order:-1}
+.scuro{background:var(--notte)!important;color:#f3e9d8}.scuro h2{color:var(--oro)}
+.galleria{max-width:1100px;margin:34px auto 0;display:flex;flex-wrap:wrap;gap:20px;justify-content:center}
+.galleria figure{flex:1 1 260px;max-width:340px}.galleria img{height:380px;width:100%;object-fit:cover}
+.largo{max-width:720px;margin:auto}
+.registri{columns:2;list-style:none;font-size:1rem;margin:12px 0}
+/* libro */
+#sfoglia{background:radial-gradient(circle at 50% 40%,#5b4632,#1d140e 75%)!important;color:#fff;text-align:center}
+#sfoglia h2{color:var(--oro)}
+.palco{perspective:2400px;margin:20px auto;width:min(1000px,100%,calc((100vh - 190px)*1.4));aspect-ratio:1.4/1;position:relative;touch-action:pan-y}
+.libro{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .7s}
+.foglio{position:absolute;left:50%;top:0;width:50%;height:100%;transform-origin:left center;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.3,.1,.2,1);cursor:pointer}
+.faccia{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fff;overflow:hidden;border-radius:2px 8px 8px 2px;box-shadow:0 8px 30px #0006}
+.faccia img{width:100%;height:100%;object-fit:fill}
+.faccia:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0004,#0000 12%);pointer-events:none}
+.faccia.retro{transform:rotateY(180deg);border-radius:8px 2px 2px 8px}
+.faccia.retro:after{background:linear-gradient(270deg,#0004,#0000 12%)}
+.comandi{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;font:600 .95rem system-ui,sans-serif}
+.comandi button{font:inherit;color:#fff;background:#ffffff1c;border:1px solid #ffffff66;border-radius:30px;padding:10px 18px;cursor:pointer}
+.comandi button:disabled{opacity:.3;cursor:default}
+#conta{min-width:9em}
+@media (max-width:700px){
+ .palco{width:min(100%,calc((100vh - 220px)*.7));aspect-ratio:.7/1;perspective:1600px}
+ .libro{transform:none!important}
+ .foglio{left:0;width:100%}
+}
+dialog{margin:auto;border:0;padding:0;background:none;max-width:100vw;max-height:100vh}
+dialog::backdrop{background:#000e}
+dialog .dentro{overflow:auto;max-height:96vh;max-width:96vw}
+dialog img{width:min(1100px,200vw);max-width:none}
+@media (min-width:701px){dialog img{width:min(1000px,92vw)}}
+dialog button{position:fixed;top:10px;right:10px;font:700 1.2rem system-ui;width:44px;height:44px;border-radius:50%;border:0;cursor:pointer}
+footer{background:var(--notte);color:#c9bfb0;font-size:.85rem;padding:30px 20px;text-align:center}footer a{color:var(--oro)}
+@media (max-width:760px){.due{grid-template-columns:1fr;gap:26px}section:nth-of-type(even) figure{order:0}section{padding:44px 18px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.foglio,.libro{transition:none}}
+</style>
+</head>
+<body>
+<nav class="barra"><a href="index.html"><img src="logo-valsangone.png" alt="">← Val Sangone Turismo · proposta</a><a href="#storia">La storia</a><a href="#organo">L’organo</a><a href="#sfoglia" class="solo-libro">Sfoglia il libro</a></nav>
+
+<header class="eroe"><div>
+<div class="t"><p class="sopra">Giaveno · via Umberto I</p><h1>Chiesa dei Batù</h1><p>Oratorio del Santissimo Nome di Gesù: la casa di una confraternita, fra altari, tele, una Pietà da processione e un organo del Settecento.</p><a class="tasto solo-libro" href="#sfoglia">Apri il libro</a></div>
+<img src="batu/facciata.jpg" alt="La facciata dipinta della Chiesa dei Batù" onerror="this.remove()">
+</div></header>
+<p class="avviso" id="presepi">Fino al 6 gennaio 2027: «Presepi e pannelli artistici, Natale in movimento» alla Chiesa dei Batù.</p>
+
+<main>
+<section id="storia"><div class="due"><div>
+<h2>Chi erano i Batù</h2>
+<p>«Battuti bianchi»: il nome ricorda una compagnia di disciplinati, probabilmente del Quattrocento. Nel corso del Cinquecento la flagellazione vera lascia il posto a gesti simbolici di penitenza, alla devozione e all’aiuto concreto a chi ha bisogno.</p>
+<p>Il <strong>1577</strong> è la data di «fondazione» registrata nella visita del 1744: più che la nascita, è il riconoscimento ufficiale di una fratellanza già attiva, intitolata al Nome di Gesù. Gli statuti riformati sono approvati da una bolla pontificia nel 1586; nel 1623 la compagnia si aggrega all’arciconfraternita di Santa Maria sopra Minerva, a Roma.</p>
+<p>Fra il 1649 e il 1651 i confratelli accrescono anche il patrimonio di reliquie, custodite in teche accanto all’altare maggiore.</p>
+</div><figure><img src="batu/simboli.jpg" alt="Nicchia con i simboli della Passione" loading="lazy" onerror="this.parentNode.classList.add('via');this.parentNode.hidden=true"><figcaption>La nicchia del presbiterio con i simboli della Passione</figcaption></figure></div></section>
+
+<section><div class="due"><div>
+<h2>L’altare maggiore</h2>
+<p>La grande «macchina» d’altare segue modelli tardomanieristi e si può datare all’ultimo quarto del Cinquecento, come la tela della <strong>Circoncisione</strong>, attribuibile a un maestro piemontese dell’epoca. È il segno che intorno al 1577 i Batù avevano già un oratorio di dimensioni notevoli.</p>
+<p>Nel 1668 i mastri giavenesi Giacomo Fiorio e Antonio Furno completano la volta. Dal 1722 si risistema il presbiterio: i gradini di Giacomo Andrioli di Bussoleno e la balaustra in marmi policromi, voluta nel testamento di Giovanni Maria Girodo (1723).</p>
+</div><figure><img src="batu/altare.jpg" alt="L’altare maggiore in marmi e stucchi" loading="lazy" onerror="this.parentNode.hidden=true;this.parentNode.classList.add('via')"><figcaption>L’altare maggiore e la balaustra</figcaption></figure></div>
+<div class="galleria"><figure><img src="batu/icona.jpg" alt="Tela della Circoncisione" loading="lazy" onerror="this.parentNode.hidden=true"><figcaption>La Circoncisione, icona dell’altare maggiore</figcaption></figure></div></section>
+
+<section class="scuro"><div class="largo"><h2>Due altari, due storie</h2>
+<p><strong>I calzolai.</strong> Nel 1681 la confraternita ospita l’Università dei calzolai, che si costruisce un altare laterale. La tela del 1684, del «cavaliere» Bartolomeo Perretti, raffigura la Pietà con i santi Crispino e Crispiniano, patroni del mestiere; la cornice è dell’intagliatore torinese Giovanni Nicola Bastero.</p>
+<p><strong>Gli Usseglio.</strong> Di fronte, l’altare di patronato della famiglia Usseglio conserva il Crocifisso con le anime purganti, di scuola torinese. Il donatore sarebbe Giorgio Michele Usseglio: l’opera fu eseguita entro il 7 gennaio 1725, giorno della sua morte.</p></div>
+<div class="galleria"><figure><img src="batu/calzolai.jpg" alt="Pietà con i santi Crispino e Crispiniano" loading="lazy" onerror="this.parentNode.hidden=true"><figcaption>L’altare dei calzolai (1684)</figcaption></figure><figure><img src="batu/crocifisso.jpg" alt="Crocifisso con le anime purganti" loading="lazy" onerror="this.parentNode.hidden=true"><figcaption>L’altare Usseglio</figcaption></figure></div></section>
+
+<section><div class="due"><div><h2>La Pietà</h2>
+<p>Poco dopo il primo decennio del Settecento i confratelli si dotano di un importante gruppo da portare in processione, eseguito a Torino nella bottega dello scultore in legno <strong>Carlo Giuseppe Plura</strong>. La data è proposta per le forti somiglianze con la Pietà della Madonna del Ponte di Susa.</p>
+<p>Oggi è nella nicchia sinistra del presbiterio, di fronte a quella che conserva gli strumenti della Passione.</p></div>
+<figure><img src="batu/pieta.jpg" alt="Gruppo scultoreo della Pietà" loading="lazy" onerror="this.parentNode.hidden=true;this.parentNode.classList.add('via')"><figcaption>La Pietà processionale</figcaption></figure></div></section>
+
+<section><div class="due"><div><h2>La volta e il campanile</h2>
+<p>La decorazione della navata, rifatta in tempi più recenti, racchiude tondi e ottagoni con scene della vita di Cristo, probabilmente della bottega del pittore giavenese <strong>Giuseppe Guglielmino</strong> (1813–1865) e dei suoi discendenti.</p>
+<p>Il campanile nasce fra il 1740 e il 1756. Il primo, piccolo e provvisorio, fa anche le veci della torre comunale ancora incompiuta; finita quella nel 1748, i Batù costruiscono l’attuale. Le due campane sono benedette nel 1756.</p></div>
+<figure><img src="batu/volta.jpg" alt="Gli affreschi della volta" loading="lazy" onerror="this.parentNode.hidden=true;this.parentNode.classList.add('via')"><figcaption>La volta della navata</figcaption></figure></div>
+<div class="galleria"><figure><img src="batu/campanile.jpg" alt="Il campanile visto dal vicolo" loading="lazy" onerror="this.parentNode.hidden=true"><figcaption>Il campanile</figcaption></figure></div></section>
+
+<section id="organo" class="scuro"><div class="largo"><h2>L’organo dei Concone</h2>
+<p>Nel 1753 la confraternita paga 200 lire alle Clarisse di Carignano per un organo usato. Non passano trent’anni e lo cede per averne uno nuovo: il <strong>27 aprile 1781</strong> firma il contratto con Gioachino Concone, organaro di Torino, per 1100 lire oltre al vecchio strumento. Il 20 ottobre dello stesso anno l’organo è al suo posto; l’ultima rata è del gennaio 1785.</p>
+<p>È arrivato fino a noi quasi intatto ed è stato restaurato nel 1974–75 dalla ditta Piccinelli. Lo studioso Silvio Sorrentino lo indica come il meglio conservato fra gli organi storici della Val Sangone.</p>
+<p>Ha <strong>47 tasti</strong>, rivestiti in palissandro, una pedaliera di 14, <strong>33 canne</strong> in facciata (5 + 23 + 5) e tre mantici azionati a mano. Conserva il raro dispositivo originale del tremolo. I registri:</p>
+<ul class="registri"><li>Principale 8’</li><li>Ottava 4’</li><li>Quintadecima</li><li>Decimanona</li><li>Vigesimaseconda</li><li>Vigesimasesta</li><li>Vigesimanona</li><li>Voce umana</li><li>Flautino</li><li>Flauto in ottava</li><li>Unisoni 8’ (pedale)</li><li>Tremolo</li></ul></div>
+<div class="galleria"><figure><img src="batu/organo.jpg" alt="La cassa azzurra dell’organo sulla cantoria" loading="lazy" onerror="this.parentNode.hidden=true"><figcaption>La cassa sopra l’ingresso</figcaption></figure><figure><img src="batu/angelo.jpg" alt="Angelo dorato con tromba" loading="lazy" onerror="this.parentNode.hidden=true"><figcaption>Uno degli angeli con la tromba</figcaption></figure><figure><img src="batu/tastiera.jpg" alt="Tastiera e pedaliera" loading="lazy" onerror="this.parentNode.hidden=true"><figcaption>Tastiera, pedaliera e registri</figcaption></figure></div></section>
+
+<section id="sfoglia" class="solo-libro"><h2>Sfoglia il libro</h2>
+<p>Tocca il lato destro per andare avanti, il sinistro per tornare.</p>
+<div class="palco" id="palco"><div class="libro" id="libro"></div></div>
+<div class="comandi"><button type="button" id="indietro">← Indietro</button><span id="conta" aria-live="polite"></span><button type="button" id="avanti">Avanti →</button><button type="button" id="ingrandisci">🔍 Ingrandisci per leggere</button></div>
+</section>
+</main>
+
+<dialog id="lente"><button type="button" aria-label="Chiudi">✕</button><div class="dentro" id="grandi"></div></dialog>
+
+<footer><p>Testo di questa pagina rielaborato dal volume <em>Chiesa dei Batù (Oratorio del Santissimo Nome di Gesù)</em>, Giaveno, giugno 2005, pubblicato per la Rassegna Organistica Valsusina «Stylus Phantasticus».<br>Testi e foto: Associazione Culturale «Dante Selva. Officina d’Arte», con Gianluca Fazio. Note sull’organo: Silvio Sorrentino. Impaginazione: Marcello Nesta. Stampa: Tipolito Melli.</p>
+<p>Proposta di sito, non ancora approvata. · <img src="logo-96.webp" alt="Oltre il Sentiero con Lollo" width="34" height="34" style="display:inline-block;vertical-align:middle"> by Lollo ®2026</p></footer>
+
+<script>
+'use strict';
+(()=>{
+if(new Date()>new Date(2027,0,7))document.getElementById('presepi').remove();
+const $=id=>document.getElementById(id);
+const N=20,src=i=>'batu/p'+String(i).padStart(2,'0')+'.jpg';
+/* senza le pagine (cartella non caricata) il libro non si mostra */
+const prova=new Image();
+prova.onerror=()=>document.querySelectorAll('.solo-libro').forEach(e=>e.remove());
+prova.src=src(0);
+const libro=$('libro'),stretto=matchMedia('(max-width:700px)');
+let pagina=0,fogli=[]; /* desktop: pagina = fogli girati (0..10); telefono: pagina 0..19 */
+const massimo=()=>stretto.matches?N-1:N/2;
+function costruisci(){
+  libro.textContent='';fogli=[];
+  const faccia=(i,cl)=>{const d=document.createElement('div');d.className='faccia'+(cl||'');const m=document.createElement('img');m.dataset.i=i;m.alt='Pagina '+(i+1)+' di '+N;d.appendChild(m);return d;};
+  const quanti=stretto.matches?N:N/2;
+  for(let k=0;k<quanti;k++){
+    const f=document.createElement('div');f.className='foglio';f.dataset.k=k;
+    if(stretto.matches)f.appendChild(faccia(k));
+    else f.append(faccia(2*k),faccia(2*k+1,' retro'));
+    libro.appendChild(f);fogli.push(f);
+  }
+}
+function disegna(){
+  fogli.forEach((f,k)=>{
+    const girato=k<pagina;
+    f.style.transform=girato?'rotateY(-180deg)':'none';
+    /* sul telefono il foglio voltato sparisce */
+    f.style.opacity=stretto.matches&&girato?'0':'1';
+    f.style.pointerEvents=stretto.matches&&girato?'none':'';
+    f.style.zIndex=girato?k+1:fogli.length-k;
+    /* il "translateZ" evita che i fogli si compenetrino */
+    f.style.transform+=' translateZ('+(girato?-k:k)*0.01+'px)';
+    if(Math.abs(k-pagina)<=2)f.querySelectorAll('img[data-i]').forEach(m=>{if(!m.src)m.src=src(+m.dataset.i);});
+  });
+  libro.style.transform=pagina===0?'translateX(-25%)':(!stretto.matches&&pagina===massimo()?'translateX(25%)':'none');
+  let t;
+  if(stretto.matches)t='Pagina '+(pagina+1)+' di '+N;
+  else t=pagina===0?'Copertina':pagina===N/2?'Retro':'Pagine '+(2*pagina)+'–'+(2*pagina+1)+' di '+N;
+  $('conta').textContent=t;
+  $('indietro').disabled=pagina===0;$('avanti').disabled=pagina===massimo();
+}
+function volta(d){const n=Math.min(massimo(),Math.max(0,pagina+d));if(n!==pagina){pagina=n;disegna();}}
+$('avanti').onclick=()=>volta(1);$('indietro').onclick=()=>volta(-1);
+let x0=null,trascinato=false;
+$('palco').addEventListener('pointerdown',e=>{x0=e.clientX;trascinato=false;});
+$('palco').addEventListener('pointerup',e=>{if(x0===null)return;const d=e.clientX-x0;x0=null;if(Math.abs(d)>40){trascinato=true;volta(d<0?1:-1);}});
+$('palco').addEventListener('click',e=>{if(trascinato)return;const r=$('palco').getBoundingClientRect();volta(e.clientX>r.left+r.width/(stretto.matches?3:2)?1:-1);});
+$('ingrandisci').onclick=()=>{
+  const viste=stretto.matches?[pagina]:[2*pagina-1,2*pagina].filter(i=>i>=0&&i<N);
+  $('grandi').textContent='';
+  viste.forEach(i=>{const m=new Image();m.src=src(i);m.alt='Pagina '+(i+1)+' ingrandita';$('grandi').appendChild(m);});
+  $('lente').showModal();
+};
+$('lente').querySelector('button').onclick=()=>$('lente').close();
+addEventListener('keydown',e=>{if($('lente').open)return;if(e.key==='ArrowRight')volta(1);if(e.key==='ArrowLeft')volta(-1);});
+stretto.addEventListener('change',()=>{pagina=stretto.matches?Math.max(0,2*pagina-1):Math.ceil(pagina/2);costruisci();disegna();});
+costruisci();disegna();
+})();
+</script>
+</body>
+</html>
